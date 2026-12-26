@@ -85,3 +85,21 @@ test_that("Test suite aaa.R",{
     
 })
 
+test_that("print.weyl handles nterms > max.print", {
+    op <- options("max.print" = 10, "polyform" = FALSE, "weylvars" = NULL)
+    on.exit(options(op), add = TRUE)
+
+    a15 <- weyl(spray(cbind(seq_len(15), 0, 0, 0), seq_len(15)))
+    expect_warning(
+        expect_output(ret <- print(a15), "omitted 14 rows"),
+        NA
+    )
+    expect_true(ret == a15)
+
+    a20 <- weyl(spray(cbind(seq_len(20), 0, 0, 0), seq_len(20)))
+    expect_warning(
+        expect_output(print(a20), "omitted 19 rows"),
+        NA
+    )
+})
+

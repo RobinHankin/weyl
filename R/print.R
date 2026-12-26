@@ -25,7 +25,19 @@
         } else {
             options("sprayvars" = c(paste(" ",wv,sep=""),paste("d",wv,sep="")))
         }
-        out <- print_spray_matrixform(x)
+        if(is.empty(x) || nterms(x) <= getOption("max.print", 99999L)){
+            out <- print_spray_matrixform(x)
+        } else {
+            jj <- data.frame(index(x), symbol = " = ", val = elements(coeffs(x)))
+            mdc <- getOption("sprayvars")
+            if(is.null(mdc)){
+                colnames(jj) <- c(rep(" ", arity(x) + 1), "val")
+            } else {
+                colnames(jj) <- c(mdc[seq_len(arity(x))], " ", "val")
+            }
+            print(jj, row.names = FALSE)
+            out <- x
+        }
     }
     return(invisible(weyl(out)))
 }
